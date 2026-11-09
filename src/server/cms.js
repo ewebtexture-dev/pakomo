@@ -1,3 +1,4 @@
+import {albumImages} from '../cms/gallery.js';
 import { normalizeRichHtml } from "../cms/rich-text.js";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -200,11 +201,11 @@ export function saveContent(raw, id, actor) {
   if (
     data.kind === "gallery" &&
     data.status === "published" &&
-    (!payload.title?.trim() || !payload.alt?.trim() || !payload.image)
+    (!payload.title?.trim() || !payload.alt?.trim() || (!payload.image && !albumImages(payload).length))
   )
     throw new HttpError(
       422,
-      "Title, alt text and image are required before publishing.",
+      "Title, alt text and at least one published photo or video are required before publishing.",
     );
   if (Buffer.byteLength(JSON.stringify(payload)) > 1200000)
     throw new HttpError(413, "Content is too large.");

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {videoSource,mediaThumbnail} from '../src/cms/gallery-media.js';
+import {albumImages,publicAlbum} from '../src/cms/gallery.js';
+import {validateContentPayload} from '../src/server/content-validation.js';
+const id='dQw4w9WgXcQ';
+for(const link of [`https://youtu.be/${id}`,`https://www.youtube.com/watch?v=${id}&t=12`,`https://youtube.com/shorts/${id}`,`https://www.youtube.com/embed/${id}`])assert.equal(videoSource('youtube',link).embed,`https://www.youtube-nocookie.com/embed/${id}`);
+for(const type of ['p','reel','reels','tv'])assert.ok(videoSource('instagram',`https://www.instagram.com/${type}/ABC_123-/?utm_source=share`).embed.endsWith('/embed/'));
+for(const [type,url] of [['youtube','https://youtube.com.evil.test/watch?v='+id],['youtube','https://youtube.com@evil.test/watch?v='+id],['instagram','https://instagram.com/stories/name/123'],['video','javascript:alert(1)'],['video','//evil.test/file.mp4'],['video','https://host/file.html'],['youtube','https://youtube.com/watch?v=invalid'],['instagram','https://evil.test/reel/abc/']])assert.equal(videoSource(type,url),null,url);
+assert.ok(videoSource('video','/media/demo.mp4'));assert.ok(videoSource('video','https://example.com/movie.webm?token=1'));
+const photo={image:'/media/photo.jpg',title:'Photo',alt:'Photo'},youtube={type:'youtube',videoUrl:`https://youtu.be/${id}`,image:'',title:'YouTube',alt:''},instagram={type:'instagram',videoUrl:'https://www.instagram.com/reel/ABC123/',image:'',title:'Instagram',alt:''},video={type:'video',videoUrl:'/media/demo.mp4',image:'',title:'Own video',alt:''};
+const payload={title:'Mixed album',alt:'Mixed album',image:'',images:[photo,youtube,instagram,video,{...youtube,status:'draft',title:'Private'},{...video,enabled:false},{...instagram,publishedAt:'2999-01-01T00:00:00Z'}]};
+const validated=validateContentPayload('gallery',payload);assert.equal(validated.images[1].videoUrl,youtube.videoUrl);assert.equal(albumImages(validated).length,4);assert.equal(publicAlbum({images:[youtube]}).image,mediaThumbnail(youtube));assert.equal(albumImages({image:photo.image,title:'Legacy'}).length,1);
+assert.throws(()=>validateContentPayload('gallery',{...payload,images:[{...youtube,videoUrl:'https://evil.test/'}]}));
+console.log('PASS: video sources, hostile URL rejection, legacy photos, mixed/video-only albums, thumbnails, draft/disabled/scheduled privacy, server validation.');

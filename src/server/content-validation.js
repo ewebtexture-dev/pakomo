@@ -1,3 +1,4 @@
+import {videoSource} from '../cms/gallery-media.js';
 import { faqSchema } from "../cms/features.js";
 import {isSafeImagePlaceholder} from '../cms/image-placeholder.js';
 import {blogListingSchema} from '../cms/blog-features.js';
@@ -96,7 +97,7 @@ const validators = {
       location:short.optional(),
       subtitle:short.optional(),
       description:rich.optional(),
-      images:z.array(z.object({id:z.string().optional(),image:url,title:short,alt:short,enabled:z.boolean().default(true),status:z.enum(['draft','published']).default('published'),publishedAt:z.string().refine(v=>!v||Number.isFinite(Date.parse(v)),'Choose a valid date.').optional(),caption:short.optional(),description:z.string().max(5000).optional()}).strip()).max(200).optional(),
+      images:z.array(z.object({id:z.string().optional(),type:z.enum(['image','video','youtube','instagram']).optional(),videoUrl:z.string().max(2000).optional(),image:url.default(''),title:short,alt:short,enabled:z.boolean().default(true),status:z.enum(['draft','published']).default('published'),publishedAt:z.string().refine(v=>!v||Number.isFinite(Date.parse(v)),'Choose a valid date.').optional(),caption:short.optional(),description:z.string().max(5000).optional()}).strip().refine(item=>!item.type||item.type==='image'||!!videoSource(item.type,item.videoUrl),'Enter a valid video URL for the selected source.')).max(200).optional(),
       caption: short.optional(),
       blurDataURL: z
         .string()

@@ -10,7 +10,6 @@ import PageHeader from '@/components/shared/PageHeader';
 import { Button } from '@/components/ui/button';
 
 import { ArrowRight } from 'lucide-react';
-import Consultation from '@assets/Services/Consultation.jpg'
 import services_1 from '@assets/Unsplash/services-1.jpg';
 
 
@@ -32,18 +31,17 @@ export default function ServicesPage() {
 
             <section className="py-12 sm:py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6">
-                    <div className="flex flex-col md:flex-row md:justify-evenly items-center gap-6 rounded-2xl border border-border overflow-hidden bg-card p-4">
+                    <div className="space-y-6 rounded-2xl border border-border overflow-hidden bg-card p-4 sm:p-6">
 
-                        <div className="relative w-full md:w-[45%] h-[320px] overflow-hidden rounded-xl">
+                        {(service.detail_image?.src||service.detail_image)&&<div className="relative w-full overflow-hidden rounded-xl">
                             <SafeImage
-                                src={service.detail_image?.src||service.detail_image||(cms.image_5??(Consultation?.src))}
+                                src={service.detail_image?.src||service.detail_image}
                                 alt={service.detail_image_alt||cms.alt_6||"Consultation"}
-                                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                className="w-full h-auto object-contain"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                        </div>
+                        </div>}
 
-                        <div className="w-full md:w-[45%]">
+                        <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Consultation Services")}</h3>
                             <p className="text-sm text-muted-foreground mt-3 leading-relaxed">

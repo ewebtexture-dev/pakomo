@@ -36,8 +36,8 @@ export default function ServicesPage({service}) {
 
                         <div className="relative w-full md:w-[45%] h-[320px] overflow-hidden rounded-xl">
                             <SafeImage
-                                src={service.image?.src||service.image||CalibrationServices?.src}
-                                alt={cms.alt_6??"CalibrationServices"}
+                                src={service.detail_image?.src||service.detail_image||CalibrationServices?.src}
+                                alt={service.detail_image_alt||service.title||"Service content image"}
                                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />

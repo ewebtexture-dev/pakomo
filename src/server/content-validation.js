@@ -209,6 +209,8 @@ const validators = {
       image: image,
       link: url,
       body: rich.optional(),
+      detail_image: image.optional(),
+      detail_image_alt: short.optional(),
     })
     .passthrough(),
 };

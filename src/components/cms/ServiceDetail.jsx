@@ -44,8 +44,8 @@ export default function ServicesPage({service}) {
                         <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Calibration Services")}</h3>
-                            <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                {cmsRender(service.body??cms.text_8??"Regular calibration ensures your instruments perform at peak accuracy. We provide: Precise calibration services as per ISO and NABL standards. Comprehensive calibration certificates for regulatory compliance. On-site and in-house calibration options for your convenience.")}</p>
+                            <div className="cms-rich service-rich text-sm text-muted-foreground mt-3 leading-relaxed">
+                                {cmsRender(service.body??cms.text_8??"Regular calibration ensures your instruments perform at peak accuracy. We provide: Precise calibration services as per ISO and NABL standards. Comprehensive calibration certificates for regulatory compliance. On-site and in-house calibration options for your convenience.")}</div>
                         </div>
 
                     </div>

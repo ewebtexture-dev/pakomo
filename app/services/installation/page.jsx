@@ -44,10 +44,10 @@ export default function ServicesPage() {
                         <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Installation and Setup Services")}</h3>
-                            <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+                            <div className="cms-rich service-rich text-sm text-muted-foreground mt-3 leading-relaxed">
                                 {cmsRender(service.body??cms.text_8??"Ensure seamless integration of your instruments with our installation services: ")}<br />
 
-                                {cmsRender(service.body_continued??cms.text_9??"Professional installation and setup by our qualified technicians. Initial testing and verification to ensure optimal performance. Training on operational procedures for smooth handover.")}</p>
+                                {cmsRender(service.body_continued??cms.text_9??"Professional installation and setup by our qualified technicians. Initial testing and verification to ensure optimal performance. Training on operational procedures for smooth handover.")}</div>
                         </div>
 
                     </div>

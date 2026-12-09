@@ -44,8 +44,8 @@ export default function ServicesPage() {
                         <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Repair and Maintenance Services")}</h3>
-                            <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                {cmsRender(service.body??cms.text_8??"Keep your instruments running smoothly with our repair and maintenance solutions: Expert diagnostics and repairs for a wide range of instruments. Preventive maintenance plans to minimize downtime. Support for both on-site and off-site repairs.")}</p>
+                            <div className="cms-rich service-rich text-sm text-muted-foreground mt-3 leading-relaxed">
+                                {cmsRender(service.body??cms.text_8??"Keep your instruments running smoothly with our repair and maintenance solutions: Expert diagnostics and repairs for a wide range of instruments. Preventive maintenance plans to minimize downtime. Support for both on-site and off-site repairs.")}</div>
                         </div>
 
                     </div>

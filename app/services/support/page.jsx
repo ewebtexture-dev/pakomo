@@ -44,8 +44,8 @@ export default function ServicesPage() {
                         <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Technical Support")}</h3>
-                            <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                {cmsRender(service.body??cms.text_8??"Empower your team to make the best use of our instruments with our expert support and training services: Comprehensive training on proper instrument usage and maintenance. 24/7 technical support to resolve operational issues quickly. Best practice guidelines for prolonging equipment life and accuracy.")}</p>
+                            <div className="cms-rich service-rich text-sm text-muted-foreground mt-3 leading-relaxed">
+                                {cmsRender(service.body??cms.text_8??"Empower your team to make the best use of our instruments with our expert support and training services: Comprehensive training on proper instrument usage and maintenance. 24/7 technical support to resolve operational issues quickly. Best practice guidelines for prolonging equipment life and accuracy.")}</div>
                         </div>
 
                     </div>

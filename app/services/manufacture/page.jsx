@@ -44,8 +44,8 @@ export default function ServicesPage() {
                         <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Manufacturing of Testing Instruments")}</h3>
-                            <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                                {cmsRender(service.body??cms.text_8??"We specialize in designing and manufacturing high-performance testing instruments tailored to diverse industries. Instruments built to international standards for accuracy and reliability. Industries served: Pharmaceuticals, Automotive, Electronics, Construction, and more. Customizable solutions to fit your specific testing requirements.")}</p>
+                            <div className="cms-rich service-rich text-sm text-muted-foreground mt-3 leading-relaxed">
+                                {cmsRender(service.body??cms.text_8??"We specialize in designing and manufacturing high-performance testing instruments tailored to diverse industries. Instruments built to international standards for accuracy and reliability. Industries served: Pharmaceuticals, Automotive, Electronics, Construction, and more. Customizable solutions to fit your specific testing requirements.")}</div>
                         </div>
 
                     </div>

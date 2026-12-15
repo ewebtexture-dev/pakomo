@@ -3,7 +3,7 @@ import SafeImage from '@/components/shared/SafeImage';
 
 
 /* cms:2910 */
-import {useCmsCollection,useCmsBlock,cmsArray,cmsRender} from '@/components/cms/ContentProvider';
+import {useCmsCollection,useCmsBlock,cmsArray,cmsRender,cmsRichRender} from '@/components/cms/ContentProvider';
 import React from 'react';
 import { useQuote } from '@/lib/QuoteContext';
 import PageHeader from '@/components/shared/PageHeader';
@@ -44,8 +44,8 @@ export default function ServicesPage() {
                         <div className="w-full">
                             <h3 className="text-2xl font-bold text-foreground">
                                 {cmsRender(service.detail_title??cms.text_7??"Consultation Services")}</h3>
-                            <div className="cms-rich service-rich text-sm text-muted-foreground mt-3 leading-relaxed">
-                                {cmsRender(service.body??cms.text_8??"Our experts can guide you in choosing the best solutions for your testing and validation needs: Designing custom testing instruments to match your exact specifications. Prototyping, testing, and full-scale production. Collaboration with your team to ensure the solution aligns with operational needs.")}</div>
+                            <div className="service-rich mt-3">
+                                {cmsRichRender(service.body??cms.text_8??"Our experts can guide you in choosing the best solutions for your testing and validation needs: Designing custom testing instruments to match your exact specifications. Prototyping, testing, and full-scale production. Collaboration with your team to ensure the solution aligns with operational needs.")}</div>
                         </div>
 
                     </div>

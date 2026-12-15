@@ -74,6 +74,8 @@ const htmlOptions = {
     img: ["src", "alt", "data-size", "data-align", "data-caption"],
     th: ["colspan", "scope"],
     td: ["colspan", "rowspan"],
+    h1: ["class"], h2: ["class"], h3: ["class"], h4: ["class"], h5: ["class"], h6: ["class"],
+    ol: ["class"], ul: ["class"], li: ["class"], blockquote: ["class"],
     span: ["class"],
     p: ["class"],
     figure: ["class"],

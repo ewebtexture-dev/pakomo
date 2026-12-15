@@ -163,3 +163,12 @@ main img,footer img{max-width:100%;box-sizing:border-box}
 
 /* Service content supports pasted comparison tables and block content. */
 .service-rich{min-width:0;max-width:100%;overflow-x:auto}.service-rich table{display:table;width:100%;border-collapse:collapse;margin:20px 0}.service-rich th,.service-rich td{border:1px solid #dbe1e8;padding:18px 20px;vertical-align:top;text-align:left;min-width:140px}.service-rich th{font-weight:700;color:hsl(var(--foreground))}.service-rich td p,.service-rich th p{margin:0}
+
+/* Shared editor and published rich-content typography. */
+.cms-rich.cms-rich{font-family:var(--font-sans);font-size:1rem;font-weight:400;line-height:1.8;letter-spacing:normal}
+.cms-rich :is(p,li,td,th,blockquote,span,a,strong,em,u,s){font-family:inherit}
+.cms-rich.cms-rich :is(h1,h2,h3,h4,h5,h6){font-family:var(--font-sans);font-weight:700;line-height:1.35;letter-spacing:normal}
+.cms-rich.cms-rich h1{font-size:2rem}.cms-rich.cms-rich h2{font-size:1.6rem}.cms-rich.cms-rich h3{font-size:1.3rem}.cms-rich.cms-rich h4{font-size:1.1rem}.cms-rich.cms-rich :is(h5,h6){font-size:1rem}
+.cms-rich.cms-rich p{margin:0 0 1.1em;line-height:inherit}.cms-rich :is(strong,b){font-weight:700}.cms-rich em{font-style:italic}
+.cms-rich :is(.ql-font-serif,.ql-font-monospace){font-family:inherit}.cms-rich .ql-size-small{font-size:.875em}.cms-rich .ql-size-large{font-size:1.5em}.cms-rich .ql-size-huge{font-size:2em}
+.cms-rich .ql-align-center{text-align:center}.cms-rich .ql-align-right{text-align:right}.cms-rich .ql-align-justify{text-align:justify}

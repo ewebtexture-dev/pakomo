@@ -172,3 +172,4 @@ main img,footer img{max-width:100%;box-sizing:border-box}
 .cms-rich.cms-rich p{margin:0 0 1.1em;line-height:inherit}.cms-rich :is(strong,b){font-weight:700}.cms-rich em{font-style:italic}
 .cms-rich :is(.ql-font-serif,.ql-font-monospace){font-family:inherit}.cms-rich .ql-size-small{font-size:.875em}.cms-rich .ql-size-large{font-size:1.5em}.cms-rich .ql-size-huge{font-size:2em}
 .cms-rich .ql-align-center{text-align:center}.cms-rich .ql-align-right{text-align:right}.cms-rich .ql-align-justify{text-align:justify}
+.product-summary .cms-rich{color:inherit}

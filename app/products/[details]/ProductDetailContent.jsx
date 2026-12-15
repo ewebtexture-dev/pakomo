@@ -3,7 +3,7 @@ import SafeImage from '@/components/shared/SafeImage';
 
 
 /* cms:2910 */
-import {useSiteSettings,useCmsBlock,useCmsCollection,cmsRender} from '@/components/cms/ContentProvider';
+import {useSiteSettings,useCmsBlock,useCmsCollection,cmsRender,cmsRichRender} from '@/components/cms/ContentProvider';
 import React, {useState} from "react";
 import { useQuote } from "@/lib/QuoteContext";
 import {ArrowLeft,CheckCircle2,ChevronRight,Home,FileText,Phone,Wrench} from "lucide-react";
@@ -80,7 +80,7 @@ export default function ProductDetail({ params }) {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
             {product.name}
           </h1>
-          <p className="text-white/55 mt-4 max-w-2xl text-sm">{cmsRender(product.full_description||product.desc)}</p>
+          <div className="product-summary text-white/55 mt-4 max-w-2xl">{cmsRichRender(product.full_description||product.desc)}</div>
           <div className="flex flex-wrap gap-3 mt-8">
             <Button onClick={()=>openQuote(product.quote_prefill||product.name)} className="bg-primary text-white gap-2">
               <FileText className="w-4 h-4" />
